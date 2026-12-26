@@ -23,7 +23,7 @@ def files() -> list[Path]:
     for item in INCLUDE:
         p = ROOT / item
         cands = [p] if p.is_file() else sorted(x for x in p.rglob("*") if x.is_file()) if p.exists() else []
-        out += [c for c in cands if not SKIP_PARTS & set(c.parts) and c.suffix != ".pyc"]
+        out += [c for c in cands if not SKIP_PARTS & set(c.parts) and c.suffix != ".pyc" and not c.name.startswith("~$")]
     return out
 
 
