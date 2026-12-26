@@ -19,10 +19,13 @@ env/
 *.key
 *.pfx
 
-# Generated submission & handoff bundles (built via src.handoff / src.package)
+# Generated submission & handoff artifacts
 DT149_HANDOFF/
 DT149_HANDOFF.zip
 dist/
+
+# Presentation slides, demo videos, and slide-generation scripts
+presentation/
 
 # Node / temporary / OS files
 node_modules/

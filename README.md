@@ -1,31 +1,19 @@
 # DT149 – Dashboard quản trị an ninh mạng cho HĐQT giả lập
 
-Nguyên mẫu chuyển **bằng chứng kỹ thuật thật từ lab** (Nmap) thành **KPI, trạng thái mức chấp nhận rủi ro, kịch bản và khuyến nghị quyết định cho HĐQT**, có **truy vết tới dòng XML gốc kèm kiểm tra SHA-256**, và kèm **công cụ thực nghiệm** đo Decision Time, KPI Comprehension và Traceability trên ba mức trình bày A/B/C.
+DT149 là nguyên mẫu chuyển **bằng chứng kỹ thuật thật từ môi trường lab** (Nmap XML) thành **KPI, đánh giá mức chấp nhận rủi ro, kịch bản và phương án quyết định cho Hội đồng quản trị (HĐQT)**, kèm **truy vết tới dòng XML gốc (xác minh SHA-256)** và **công cụ thực nghiệm** trên ba mức trình bày A / B / C.
 
-## Cơ sở lý thuyết và mô hình
+Cơ sở lý thuyết: khung giám sát chiến lược của Harel & Carmeli (2025), *A strategic cybersecurity oversight framework: a board's imperative* (*Journal of Cybersecurity*, DOI `10.1093/cybsec/tyaf021`). DT149 vận hành hóa ô **Routine / Advising & Guidance** (`Scanning → Interpretation → Action`) cho kịch bản **S03 – Phơi lộ dịch vụ mạng** ([docs/final/02_anh_xa_bai_bao.md](docs/final/02_anh_xa_bai_bao.md)).
 
-Đề tài tái lập có chọn lọc khung giám sát chiến lược của Harel & Carmeli (2025), *A strategic cybersecurity oversight framework: a board's imperative*, Journal of Cybersecurity, DOI `10.1093/cybsec/tyaf021`.
+## Chức năng chính
 
-- **Cấu trúc khung:** 3 bước **Scanning → Interpretation → Action** × 3 giai đoạn (**Routine**, **Under Attack**, **Recovery**) × 2 vai trò HĐQT (**Controlling & Monitoring**, **Advising & Guidance**).
-- **Phạm vi DT149 vận hành hóa:** ô **Routine / Advising & Guidance** cho kịch bản **S03 – Phơi lộ dịch vụ mạng**, chuyển đầu ra quét Nmap thành chỉ số và khuyến nghị ở cấp HĐQT (bài báo gốc chỉ là khung quản trị, không cung cấp thuật toán, KPI hay ngưỡng số). Chi tiết ánh xạ xem tại [docs/final/02_anh_xa_bai_bao.md](docs/final/02_anh_xa_bai_bao.md).
-
-## Trạng thái hiện tại (2026-12-18)
-
-| Hạng mục | Trạng thái |
-|---|---|
-| S03 – Phơi lộ dịch vụ mạng (Nmap, Routine, Advising & Guidance) | **Hoàn thành**, dùng bằng chứng lab thật |
-| Dashboard A / B / C dùng chung một `Decision Brief` | **Hoàn thành** |
-| Công cụ thực nghiệm (phân nhóm theo seed, bấm giờ, chấm điểm, lưu JSONL, phân tích) | **Hoàn thành** |
-| Chạy tái lập pipeline ≥ 3 lần | **Hoàn thành** (`experiments/pipeline_runs/`) |
-| Đáp án thực nghiệm S03 | **Đã khóa** 2026-12-14 (`experiments/answer_keys/S03.json`) |
-| Thực nghiệm với người tham gia | **Chưa thực hiện** – chưa có người tham gia, chưa đo số liệu người. Bộ tài liệu buổi thử: [06](docs/final/06_bo_tai_lieu_buoi_thu_nghiem.md) |
-| Nguồn dữ liệu demo/thực nghiệm | **XML** (`DT149_DATA_SOURCE=xml`): KPI-1 = 6, policy `1.2-nmap-service-alias` |
-| SQL Server thật | **Không đồng bộ** (quyết định 15/12/2026): vẫn lưu KPI-1 = 3 theo policy 1.0; chỉ đọc bằng `SELECT`. `init` + `ingest` chỉ kiểm chứng trên DB thử nghiệm riêng |
-| S01, S02, S04 | **Chưa triển khai** – chưa có bằng chứng lab; đã có giao thức thu thập ([04](docs/final/04_mo_rong_kich_ban.md)) |
-| Policy | **1.2 là baseline chính thức** (KPI-1 = 6). 1.0 giữ làm mốc lịch sử (KPI-1 = 3). 1.3 = 1.2 + `bindshell` chỉ dùng phân tích độ nhạy (KPI-1 = 7) |
-| Quyết định còn mở | D2 (ngưỡng KPI-2) và D3 (tolerance thời gian gián đoạn): **chưa xác định** |
-| Thực nghiệm kỹ thuật (máy) | v1 `experiments/tech_eval/`, v2 `experiments/tech_eval2/`, kiểm tra LAB trực tiếp không dùng Nmap `experiments/lab_verify/`, `lab_verify2/` (18/12/2026). Chi tiết: [07](docs/final/07_mo_ta_de_tai.md) |
-| Trạng thái LAB "trong ngưỡng" | **Chưa tạo**: cần thao tác trực tiếp trên VM. Hướng dẫn: [11](docs/final/11_huong_dan_lab_trong_nguong.md) |
+- **Phân tích bằng chứng & kiểm tra toàn vẹn (`src/parsers/nmap_parser.py`, `src/evidence.py`):** đọc Nmap XML chính thức, tính lại SHA-256 đối chiếu manifest và `official_sha256.txt`, định vị chính xác dòng `<port>` trong file XML.
+- **Đánh giá rủi ro & Decision Brief (`src/risk_engine.py`, `src/decision.py`):** tính `KPI-1`, `KPI-2` theo policy có phiên bản (`config/policy.json`), gắn cờ finding độ tin cậy thấp (`method="table"`), sinh chuỗi diễn giải `S → I → A` và khuyến nghị `O1`/`O2`/`O3` (chỉ khuyến nghị, không tự động thực thi).
+- **Dashboard 3 mức trình bày (`src/app.py`, `src/views.py`):**
+  - **Mức A:** dữ liệu kỹ thuật (file quét, danh sách dịch vụ mở, độ tin cậy nhận diện).
+  - **Mức B:** bổ sung KPI, ngưỡng chấp nhận rủi ro, trạng thái `R-S03` và bối cảnh tài sản.
+  - **Mức C:** bổ sung khuyến nghị, chuỗi diễn giải, biên bản `.md` và truy vết 4 cấp (`Phương án → Rủi ro → KPI → Finding → Dòng XML + SHA-256`).
+- **Kiểm tra hệ thống & độ nhạy:** đối chiếu tính nhất quán giữa dữ liệu SQL Server (chỉ `SELECT` qua `db.assert_read_only`) với policy hiện hành, và phân tích độ nhạy giữa policy `1.0`, `1.2` và `1.3`.
+- **Công cụ thực nghiệm (`src/experiment_app.py`, `src/experiment/`):** phân nhóm theo seed cố định, khóa đáp án bằng SHA-256 (`experiments/answer_keys/S03.json`), đo thời gian bằng `time.monotonic()`, ghi JSONL và phân tích thống kê phi tham số.
 
 ## Kiến trúc hệ thống
 
@@ -41,23 +29,24 @@ VMware LAB (Kali → Metasploitable 2, mạng Host-only)
   → Ứng dụng thực nghiệm                  src/experiment_app.py, src/experiment/
 ```
 
-Dashboard và ứng dụng thực nghiệm hoạt động **chỉ đọc**: mọi truy vấn SQL đi qua `db.assert_read_only` (chỉ cho phép một câu `SELECT`). Hệ thống **chỉ đưa khuyến nghị**, không tự động thực thi thay đổi kỹ thuật nào.
-
-## Chức năng chính
-
-- **Dashboard HĐQT 3 mức trình bày (`src/app.py`, `src/views.py`):**
-  - **Mức A:** chỉ dữ liệu kỹ thuật (file quét, danh sách dịch vụ mở, độ tin cậy nhận diện).
-  - **Mức B:** bổ sung KPI, ngưỡng chấp nhận rủi ro, trạng thái rủi ro `R-S03` và bối cảnh tài sản.
-  - **Mức C:** bổ sung khuyến nghị `O1/O2/O3`, chuỗi diễn giải, biên bản `.md` và truy vết 4 mắt xích (`Phương án → Rủi ro → KPI → Finding → Dòng XML + SHA-256`).
-- **Kiểm tra hệ thống & độ nhạy policy:** xác minh toàn vẹn SHA-256, đối chiếu SQL Server với policy hiện hành và so sánh kết quả giữa policy 1.0, 1.2, 1.3.
-- **Công cụ thực nghiệm (`src/experiment_app.py`):** phân nhóm theo seed cố định, đo thời gian bằng `time.monotonic()`, khóa đáp án bằng SHA-256 (`src/experiment/lock.py`), ghi nhận JSONL và thống kê phi tham số (`src/experiment/analyze.py`).
-
 ## Công nghệ sử dụng
 
 - **Ngôn ngữ & giao diện:** Python 3.13, Streamlit (`1.66.0`).
 - **Xử lý dữ liệu & thống kê:** `pandas`, `numpy`, `scipy`.
 - **Dữ liệu & CSDL:** Nmap XML (`xml.etree.ElementTree`), SQL Server / T-SQL qua `pyodbc` (ODBC Driver 17/18).
-- **Kiểm thử & trực quan hóa:** `pytest`, `matplotlib`.
+- **Kiểm thử & biểu đồ:** `pytest`, `matplotlib`.
+
+## Kết quả đã thực hiện
+
+- **Kịch bản S03 (bằng chứng lab chính thức `dt149_s03_official_20261020.xml`, 24 port mở):**
+  - Theo baseline `1.2-nmap-service-alias`: **KPI-1 = 6** (ftp 21, telnet 23, exec 512, login 513, shell 514, ftp 2121; vượt ngưỡng `= 0`), **KPI-2 = 91,67%** (`22/24` dịch vụ ngoài danh mục `{ssh, http, https}`), rủi ro `R-S03` ở trạng thái **VƯỢT**, khuyến nghị **O2** (khắc phục).
+  - Độ nhạy policy: `1.0` (KPI-1 = 3), `1.2` (KPI-1 = 6) và `1.3` (KPI-1 = 7) đều cho cùng khuyến nghị `O2`.
+- **Thực nghiệm kỹ thuật tự động (`experiments/tech_eval/`, `experiments/tech_eval2/`):**
+  - Tái lập ổn định (`experiments/pipeline_runs/`), 100% khớp đếm độc lập trên `dt149_s03_official_20261020.xml` (24 port) và `dt149_nmap_initial.xml` (23 port) khi đối chiếu `.gnmap`.
+  - Khớp `2.700/2.700` trường hợp tổng hợp (gồm nhánh `WITHIN → O1`), phát hiện `8/8` lỗi tiêm F1–F8 và `900/900` lần làm sai lệch file bằng SHA-256.
+  - Truy vết `30/30` lượt finding KPI-1 về đúng dòng XML + SHA-256; kiểm chứng rò rỉ giữa mức A/B/C (`A` 0/4, `B` 1/4, `C` 4/4 mắt xích).
+- **Kiểm tra trực tiếp VM LAB (`experiments/lab_verify/`, `experiments/lab_verify2/`):** ghi nhận đầy đủ cả đợt 1 (`1/4` tiêu chí do quét khi VM đang khởi động) và đợt 2 (`3/4` tiêu chí; `6/6` port KPI-1 vẫn mở và khuyến nghị `O2` lặp lại). Chi tiết giới hạn và sai sót xem tại [docs/final/05_tong_ket_cuoi_ky.md](docs/final/05_tong_ket_cuoi_ky.md) và [docs/final/07_mo_ta_de_tai.md](docs/final/07_mo_ta_de_tai.md).
+- **Kiểm thử & đồng bộ DB:** `python -m pytest -q` đạt `137 passed, 1 skipped` (test DB thật chỉ chạy khi đặt biến `DT149_SQL_*`); kiểm chứng `init`/`ingest` trên LocalDB thử nghiệm (`experiments/db_sync_tests/`) đạt `9/9`.
 
 ## Hướng dẫn chạy từ đầu
 
@@ -69,16 +58,12 @@ python -m venv .venv
 python -m pip install -r requirements-dev.txt
 ```
 
-### 2. Chạy nhanh bằng nguồn XML (không cần SQL Server)
-
-**Quyết định 15/12/2026:** nguồn dữ liệu chính cho demo và thực nghiệm cuối kỳ là **file XML** (`DT149_DATA_SOURCE=xml`, cho kết quả KPI-1 = 6 theo policy 1.2). Luôn đặt biến môi trường trước khi chạy (mặc định của mã là `sqlserver`):
+### 2. Chạy Dashboard và App thực nghiệm bằng nguồn XML (không cần SQL Server)
 
 ```powershell
 $env:DT149_DATA_SOURCE = "xml"
 streamlit run src/app.py
 ```
-
-Chạy ứng dụng thực nghiệm:
 
 ```powershell
 $env:DT149_DATA_SOURCE = "xml"
@@ -94,55 +79,25 @@ python -m src.repro --runs 3 --source xml
 python -m src.manifest --check
 ```
 
-### 4. Cấu hình và kiểm chứng SQL Server (tùy chọn)
+### 4. Cấu hình SQL Server (tùy chọn)
 
-Xem mẫu biến môi trường trong [.env.example](.env.example) (không đưa file `.env` thật hay mật khẩu vào repository). Khuyến nghị dashboard dùng login chỉ có quyền `db_datareader`, tách khỏi login dùng cho `init`/`ingest`.
-
-| Biến | Ý nghĩa |
-|---|---|
-| `DT149_DATA_SOURCE` | `sqlserver` (mặc định) hoặc `xml` |
-| `DT149_SQL_SERVER` | ví dụ `localhost\SQLEXPRESS` |
-| `DT149_SQL_DATABASE` | ví dụ `DT149` |
-| `DT149_SQL_AUTH` | `windows` hoặc `sql` |
-| `DT149_SQL_USER`, `DT149_SQL_PASSWORD` | chỉ dùng khi `DT149_SQL_AUTH=sql` |
-| `DT149_SQL_DRIVER`, `DT149_SQL_TRUST_SERVER_CERTIFICATE` | tùy chọn |
-
-Nạp dữ liệu (chỉ người vận hành chạy trên DB riêng; **không chạy lên DB thật đang giữ mốc lịch sử policy 1.0**):
-
-```powershell
-python -m src.db init
-python -m src.db ingest
-```
-
-Kiểm chứng `init`/`ingest` trên DB thử nghiệm tách biệt (LocalDB, tên bắt buộc bắt đầu bằng `DT149_TEST`):
+Xem mẫu biến môi trường trong [.env.example](.env.example) (không đưa `.env` thật hay mật khẩu vào repository). Khi chạy trên DB thử nghiệm riêng (LocalDB, tên bắt buộc bắt đầu bằng `DT149_TEST`):
 
 ```powershell
 sqllocaldb create DT149Test; sqllocaldb start DT149Test
 python -m src.sync_check --server "(localdb)\DT149Test" --database DT149_TEST_SYNC --create --drop
 ```
 
-Test tích hợp SQL Server thật chỉ chạy khi đã đặt đủ biến `DT149_SQL_*` và chỉ thực thi câu lệnh `SELECT`.
+Nạp dữ liệu vào DB riêng: `python -m src.db init` và `python -m src.db ingest`.
 
-### 5. Thực nghiệm kỹ thuật, kiểm tra LAB và đóng gói
+### 5. Chạy các script thực nghiệm kỹ thuật & EDA
 
 ```powershell
+python -m src.data_manifest
 python -m src.tech_eval
 python -m src.tech_eval2
-python -m src.lab_verify --study lab_verify2   # cần bật VM meta2 trên Host-only
-python -m src.data_manifest
-python -m src.package
+python -m src.lab_verify --study lab_verify2   # cần VM meta2 trên mạng Host-only
 ```
-
-`src.package` đóng gói các file trong `MANIFEST.sha256` cùng `presentation/` vào `dist/` và từ chối nếu manifest lệch hoặc phát hiện file giống secret. Chi tiết demo GIF/MP4 xem trong `presentation/final/`.
-
-## Quy trình thực nghiệm với người tham gia (tóm tắt)
-
-1. Đáp án S03 đã khóa từ nguồn XML (`experiments/answer_keys/S03.json`), kiểm tra hash của `policy.json`, `scenarios.json`, `protocol.json` và `tasks/S03.json`.
-2. Đặt `$env:DT149_DATA_SOURCE = "xml"` và khởi chạy `streamlit run src/experiment_app.py`.
-3. Người điều phối nhập mã `P01…`, xác nhận đồng ý; ứng dụng tự phân nhóm A/B/C theo seed và ghi kết quả ra `experiments/results/raw_results.jsonl`.
-4. Sau ≥ 3 run hợp lệ, chạy `python -m src.experiment.analyze`.
-
-Chi tiết xem tại [03_giao_thuc_thuc_nghiem.md](docs/final/03_giao_thuc_thuc_nghiem.md) và [06_bo_tai_lieu_buoi_thu_nghiem.md](docs/final/06_bo_tai_lieu_buoi_thu_nghiem.md).
 
 ## Cấu trúc thư mục
 
@@ -150,11 +105,10 @@ Chi tiết xem tại [03_giao_thuc_thuc_nghiem.md](docs/final/03_giao_thuc_thuc_
 |---|---|
 | `src/` | Mã nguồn chính: parser, risk engine, decision brief, evidence trace, dashboard A/B/C, app thực nghiệm, CLI |
 | `config/` | `policy.json` (1.0 → 1.2 baseline, biến thể 1.3), `scenarios.json` (S01–S04) |
-| `sql/` | `schema.sql` (CSDL SQL Server idempotent) |
-| `data/raw/nmap/` | Bằng chứng Nmap gốc + `official_sha256.txt` (không chỉnh sửa tay) |
+| `sql/` | `schema.sql` (schema SQL Server idempotent) |
+| `data/raw/nmap/` | Bằng chứng Nmap gốc và checksum (`official_sha256.txt`) |
 | `data/manifest/` | Manifest dữ liệu, thống kê chất lượng và biểu đồ EDA |
 | `tests/` | Unit, integration và negative tests (`pytest`) |
-| `experiments/` | Giao thức khóa trước, đáp án khóa, log và kết quả thực nghiệm kỹ thuật / LAB / DB sync |
-| `docs/` | Tài liệu giữa kỳ (`phase1/`), cuối kỳ (`final/`), bàn giao (`handoff/`), bài báo gốc (`paper/`), rubric (`rubric/`) |
-| `presentation/` | Slide bảo vệ, ảnh/video demo và script dựng slide |
-| `MANIFEST.sha256` | Bảng checksum SHA-256 kiểm tra toàn vẹn các file chính của dự án |
+| `experiments/` | Giao thức khóa trước, đáp án khóa, log, biểu đồ và kết quả thực nghiệm |
+| `docs/` | Tài liệu nghiên cứu, ánh xạ bài báo, threat model, rà soát quản trị và ảnh chụp minh chứng |
+| `MANIFEST.sha256` | Checksum SHA-256 kiểm tra toàn vẹn các file chính của dự án |
