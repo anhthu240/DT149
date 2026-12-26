@@ -1,0 +1,189 @@
+{
+  "run": 2,
+  "started_utc": "2026-12-18T09:25:10+00:00",
+  "target": "192.168.182.103",
+  "arp_mac": "00:0C:29:F7:26:70",
+  "open_ports": [
+    21,
+    22,
+    23,
+    25,
+    53,
+    80,
+    111,
+    139,
+    445,
+    512,
+    513,
+    514,
+    1099,
+    1524,
+    2049,
+    2121,
+    3306,
+    3632,
+    5432,
+    5900,
+    6000,
+    6667,
+    6697,
+    8009,
+    8180,
+    8787,
+    39093,
+    45725,
+    50308,
+    59017
+  ],
+  "services": {
+    "21": {
+      "identified_as": "ftp",
+      "first_bytes_hex": "323230202876734654506420322e332e34290d0a"
+    },
+    "22": {
+      "identified_as": "ssh",
+      "first_bytes_hex": "5353482d322e302d4f70656e5353485f342e3770312044656269616e2d387562756e7475310a"
+    },
+    "23": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "25": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "53": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "80": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "111": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "139": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "445": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "512": {
+      "identified_as": "port_only:exec",
+      "first_bytes_hex": ""
+    },
+    "513": {
+      "identified_as": "port_only:login",
+      "first_bytes_hex": ""
+    },
+    "514": {
+      "identified_as": "port_only:shell",
+      "first_bytes_hex": ""
+    },
+    "1099": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "1524": {
+      "identified_as": "other_banner",
+      "first_bytes_hex": "726f6f74406d65746173706c6f697461626c653a2f2320"
+    },
+    "2049": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "2121": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "3306": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "3632": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "5432": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "5900": {
+      "identified_as": "other_banner",
+      "first_bytes_hex": "524642203030332e3030330a"
+    },
+    "6000": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "6667": {
+      "identified_as": "other_banner",
+      "first_bytes_hex": "3a6972632e4d65746173706c6f697461626c652e4c414e204e4f544943452041555448203a2a2a2a204c6f6f6b696e6720757020796f757220686f73746e616d"
+    },
+    "6697": {
+      "identified_as": "other_banner",
+      "first_bytes_hex": "3a6972632e4d65746173706c6f697461626c652e4c414e204e4f544943452041555448203a2a2a2a204c6f6f6b696e6720757020796f757220686f73746e616d"
+    },
+    "8009": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "8180": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "8787": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "39093": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "45725": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "50308": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    },
+    "59017": {
+      "identified_as": "no_banner",
+      "first_bytes_hex": ""
+    }
+  },
+  "duration_s": 178.0,
+  "evaluation": {
+    "d1_fixed_still_open": 23,
+    "d1_fixed": 23,
+    "d1_missing_now": [
+      34572
+    ],
+    "extra_not_in_d1": [
+      3632,
+      6697,
+      8787,
+      39093,
+      45725,
+      50308,
+      59017
+    ],
+    "kpi1_verified_ports": [
+      21
+    ],
+    "kpi1_port_only_ports": [
+      512,
+      513,
+      514
+    ],
+    "kpi1_lower": 1,
+    "kpi1_upper": 4,
+    "status": "EXCEEDED",
+    "recommended": "O2"
+  }
+}

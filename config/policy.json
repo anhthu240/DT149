@@ -1,0 +1,228 @@
+{
+  "policy_version": "1.2-nmap-service-alias",
+  "policy_history": [
+    {
+      "version": "1.0-locked-pre-official-scan",
+      "defined_at": "2026-10-20",
+      "change": "Khóa high_risk_services, approved_service_baseline, công thức KPI-1/KPI-2 và ngưỡng KPI-1 = 0 TRƯỚC official scan."
+    },
+    {
+      "version": "1.1-interpretation-action",
+      "defined_at": "2026-11-10",
+      "change": "Thêm asset_context, business_impact và recommendation_rule SAU official scan (xem policy_addendum). Không đổi danh sách dịch vụ, công thức, ngưỡng."
+    },
+    {
+      "version": "1.2-nmap-service-alias",
+      "defined_at": "2026-12-14",
+      "change": "Thêm service_name_normalization: Nmap đặt tên port 512/513/514 là exec/login/shell, trong khi policy 1.0 ghi rexec/rlogin/rsh. Ở 1.0 ba tên này không bao giờ khớp nên KPI-1 đếm thiếu. 1.2 chỉ sửa cách so khớp tên để đúng ý định đã khóa ở 1.0; KHÔNG thêm dịch vụ mới (bindshell 1524 vẫn ngoài danh sách, xem open_decisions), KHÔNG đổi công thức hay ngưỡng. Kết quả theo 1.0 vẫn tính lại được bằng risk_engine.evaluate(..., use_aliases=False) để so sánh.",
+      "made_after_official_scan": true
+    }
+  ],
+  "service_name_normalization": {
+    "source": "Bảng tên dịch vụ chuẩn của Nmap (nmap-services): 512/tcp exec, 513/tcp login, 514/tcp shell. Đây là quy ước đặt tên của Nmap, không phải lựa chọn rủi ro mới.",
+    "applies_to": [
+      "high_risk_services",
+      "approved_service_baseline"
+    ],
+    "aliases": {
+      "exec": "rexec",
+      "login": "rlogin",
+      "shell": "rsh"
+    }
+  },
+  "open_decisions": [
+    {
+      "id": "D1",
+      "topic": "bindshell (1524/tcp) có thuộc high_risk_services không",
+      "status": "ĐÃ ĐÁNH GIÁ – KHÔNG đưa vào baseline 1.2; tách thành biến thể 1.3 để phân tích độ nhạy",
+      "note": "1524/tcp: Nmap nhận diện bằng probe, conf 10, product 'Metasploitable root shell' – cổng mở trả về shell root không xác thực, truyền dạng rõ. Về tính chất nó thỏa tiêu chí 'truy cập từ xa không mã hóa' của nhóm high_risk_services, nhưng (1) không nằm trong danh sách đã khóa ở 1.0; thêm vào sau khi đã thấy kết quả là thay đổi hậu nghiệm; (2) trong tổ chức thật, một bind shell đang lắng nghe là dấu hiệu bị cài backdoor (thuộc giai đoạn Under Attack, vai trò Controlling & Monitoring), không chỉ là phơi lộ dịch vụ ở giai đoạn Routine. Vì vậy baseline chính thức giữ 1.2; biến thể 1.3 (variants) được tính song song và báo cáo riêng."
+    },
+    {
+      "id": "D2",
+      "topic": "Ngưỡng appetite của KPI-2",
+      "status": "CHƯA XÁC ĐỊNH",
+      "note": "Paper không cho thang đo; không có căn cứ trong lab hay trong tài liệu đề tài để đặt số. KPI-2 chỉ để tham khảo, không quyết định trạng thái R-S03."
+    },
+    {
+      "id": "D3",
+      "topic": "Tolerance thời gian gián đoạn (kiểu 4 giờ / 4 ngày, paper p. 4)",
+      "status": "CHƯA XÁC ĐỊNH",
+      "note": "Paper chỉ nêu ví dụ 4 giờ / 4 ngày (p. 4), không cho thang đo; lab không có quy trình kinh doanh thật. Không đặt số."
+    }
+  ],
+  "note": "S03 policy locked BEFORE the official scan. high_risk_services and approved_service_baseline are DT149 experimental policy choices, NOT taken from the paper (Harel & Carmeli 2025) or NIST. dt149_nmap_initial.* is a pilot/pre-policy scan and is not official evidence; it was not used to set this policy.",
+  "official_evidence": {
+    "directory": "data/raw/nmap",
+    "prefix": "dt149_s03_official_",
+    "machine_readable": ".xml",
+    "human_readable_companion": ".nmap"
+  },
+  "high_risk_services": {
+    "defined": true,
+    "source": "DT149 experimental policy (not paper/NIST)",
+    "match_on": "nmap_service_name",
+    "services": [
+      "telnet",
+      "ftp",
+      "rsh",
+      "rlogin",
+      "rexec"
+    ]
+  },
+  "approved_service_baseline": {
+    "defined": true,
+    "source": "DT149 experimental policy (not paper/NIST)",
+    "match_on": "nmap_service_name",
+    "services": [
+      "ssh",
+      "http",
+      "https"
+    ]
+  },
+  "risk": {
+    "risk_id": "R-S03",
+    "title": "Network exposure",
+    "description": "Asset exposes unnecessary or insecure network services, increasing the attack surface.",
+    "business_impact": "Tác động tiềm ẩn (phase Routine, chưa có sự cố): các dịch vụ truy cập từ xa truyền dữ liệu không mã hóa (nhóm high_risk_services, ví dụ telnet, ftp) có thể làm lộ thông tin đăng nhập và mở đường truy cập trái phép vào máy chủ. Hệ quả với tổ chức: ảnh hưởng tính bí mật và toàn vẹn của dữ liệu ứng dụng mà máy chủ lưu giữ, và có thể làm gián đoạn dịch vụ. Đây là đánh giá định tính của DT149 theo câu hỏi Interpretation của Table 2 (Routine), không phải thiệt hại đã xảy ra và không có ước lượng tài chính."
+  },
+  "kpis": [
+    {
+      "kpi_id": "KPI-1",
+      "rule": "count_high_risk_open",
+      "name": "High-risk exposed services",
+      "formula": "count(open findings whose service is in high_risk_services)",
+      "unit": "services",
+      "appetite_operator": "=",
+      "appetite_threshold": 0,
+      "appetite_note": "0 = within appetite; >0 = exceeds appetite"
+    },
+    {
+      "kpi_id": "KPI-2",
+      "rule": "pct_open_outside_baseline",
+      "name": "Open services outside approved baseline",
+      "formula": "count(open findings whose service is NOT in approved_service_baseline) / count(open findings) * 100",
+      "unit": "%",
+      "appetite_operator": null,
+      "appetite_threshold": null
+    }
+  ],
+  "scenario": {
+    "scenario_id": "S03",
+    "title": "Network Exposure",
+    "phase": "Routine",
+    "board_role": "Advising & Guidance",
+    "board_question": "Có cần ưu tiên nguồn lực để giảm bề mặt tấn công của hệ thống này không?"
+  },
+  "decision_options": [
+    {
+      "option_id": "S03-O1",
+      "code": "O1",
+      "title": "Accept & Monitor",
+      "description": "Chấp nhận hiện trạng, quét lại định kỳ.",
+      "board_role": "Advising & Guidance",
+      "followup_role": "Controlling & Monitoring",
+      "followup": "Theo dõi KPI-1 ở các lần quét định kỳ."
+    },
+    {
+      "option_id": "S03-O2",
+      "code": "O2",
+      "title": "Remediate",
+      "description": "Tắt/gỡ dịch vụ không cần thiết, hardening ngay.",
+      "board_role": "Advising & Guidance",
+      "followup_role": "Controlling & Monitoring",
+      "followup": "Yêu cầu quét lại để xác minh KPI-1 = 0 sau khắc phục."
+    },
+    {
+      "option_id": "S03-O3",
+      "code": "O3",
+      "title": "Contain",
+      "description": "Giữ dịch vụ nhưng giới hạn truy cập (firewall/segmentation) và theo dõi.",
+      "board_role": "Advising & Guidance",
+      "followup_role": "Controlling & Monitoring",
+      "followup": "Yêu cầu quét lại từ ngoài phân đoạn để xác minh giới hạn truy cập."
+    }
+  ],
+  "policy_addendum": {
+    "version": "1.1-interpretation-action",
+    "defined_at": "2026-11-10",
+    "note": "Added AFTER the official scan to complete Interpretation and Action of the midterm slice. It does NOT change high_risk_services, approved_service_baseline, KPI formulas, KPI thresholds or any ID. asset_context and the recommendation rule are DT149 design choices (not taken from the paper's data); the paper (Harel & Carmeli 2025, p. 4) only says boards should determine asset importance, information sensitivity, processes and tolerance, and gives no scale."
+  },
+  "asset_context": {
+    "asset_ip": "192.168.182.103",
+    "lab_identity": "Metasploitable 2 (VM lab Host-only, cố ý chứa lỗ hổng)",
+    "scenario_role": "Trong kịch bản S03, asset được coi là một máy chủ nội bộ cung cấp dịch vụ ứng dụng và lưu dữ liệu (giả định kịch bản DT149).",
+    "source": "DT149 scenario assumption, based on criteria from paper p. 4; not real business data",
+    "criteria": [
+      {
+        "criterion": "Mức quan trọng của tài sản (relative importance)",
+        "value": "Cao (giả định kịch bản)",
+        "basis": "Official Nmap evidence cho thấy asset chạy dịch vụ lưu dữ liệu (mysql 3306, postgresql 5432) và chia sẻ file (nfs 2049, netbios-ssn 139/445). Mức 'Cao' là giả định của kịch bản, không đo được từ lab."
+      },
+      {
+        "criterion": "Mức nhạy cảm thông tin (information sensitivity)",
+        "value": "Chưa xác định từ evidence",
+        "basis": "Nmap chỉ cho biết dịch vụ đang mở, không cho biết dữ liệu bên trong. DT149 không kiểm tra nội dung CSDL nên không gán mức nhạy cảm."
+      },
+      {
+        "criterion": "Quy trình kinh doanh phụ thuộc (organizational processes)",
+        "value": "Không có quy trình kinh doanh thật (môi trường lab)",
+        "basis": "Asset là VM lab; quy trình chỉ được giả định ở mức 'dịch vụ ứng dụng nội bộ'."
+      },
+      {
+        "criterion": "Mức chịu đựng (tolerance)",
+        "value": "Không chấp nhận dịch vụ high-risk đang mở (KPI-1 = 0); tolerance thời gian gián đoạn: chưa xác định",
+        "basis": "Ngưỡng KPI-1 = 0 đã khóa trước official scan (policy 1.0). Paper chỉ nêu ví dụ 4 giờ / 4 ngày (p. 4) và không cho thang đo; DT149 không tự đặt số giờ."
+      }
+    ],
+    "affordable_to_lose": "Trong lab: có thể dựng lại từ image (thay thế được). Trong kịch bản: chưa xác định, cần người ra quyết định chốt."
+  },
+  "recommendation_rule": {
+    "source": "DT149 design choice, uses only the pre-locked KPI-1 appetite threshold; advisory only, never executes technical actions",
+    "driver_kpi": "KPI-1",
+    "rules": [
+      {
+        "when": "WITHIN",
+        "recommended": "O1",
+        "acceptable": [
+          "O3"
+        ],
+        "not_recommended": [
+          "O2"
+        ],
+        "reason": "KPI-1 nằm trong appetite (không có dịch vụ high-risk mở). Chi thêm nguồn lực khắc phục không cần thiết ở thời điểm này; tiếp tục quét định kỳ để phát hiện thay đổi."
+      },
+      {
+        "when": "EXCEEDED",
+        "recommended": "O2",
+        "acceptable": [
+          "O3"
+        ],
+        "not_recommended": [
+          "O1"
+        ],
+        "reason": "KPI-1 vượt appetite (appetite = 0 dịch vụ high-risk). O1 giữ nguyên hiện trạng nên trái appetite. O2 gỡ/tắt dịch vụ là cách duy nhất trong 3 phương án đưa KPI-1 về 0. O3 chấp nhận được như biện pháp tạm thời nếu dịch vụ còn cần cho hoạt động, nhưng dịch vụ vẫn chạy nên chưa đưa rủi ro về trong appetite."
+      }
+    ],
+    "otherwise": "Không đưa khuyến nghị khi chưa có evidence hoặc trạng thái KPI-1 chưa xác định.",
+    "expected_effect": {
+      "O1": "KPI-1 giữ nguyên; R-S03 giữ nguyên trạng thái.",
+      "O2": "Kỳ vọng KPI-1 = 0 sau khi khắc phục; phải quét lại để xác minh, không tự cập nhật.",
+      "O3": "KPI-1 theo định nghĩa hiện tại có thể không đổi (dịch vụ vẫn mở); giảm khả năng bị truy cập từ ngoài phân đoạn, phải quét lại để xác minh."
+    }
+  },
+  "variants": [
+    {
+      "version": "1.3-bindshell-variant",
+      "status": "BIẾN THỂ PHÂN TÍCH ĐỘ NHẠY – KHÔNG PHẢI BASELINE",
+      "defined_at": "2026-12-14",
+      "made_after_official_scan": true,
+      "based_on": "1.2-nmap-service-alias",
+      "changes": {
+        "high_risk_services_add": [
+          "bindshell"
+        ]
+      },
+      "reason": "Xem open_decisions D1. Dùng để trả lời: nếu tính cả bind shell 1524 thì KPI-1, trạng thái R-S03 và khuyến nghị có đổi không. Không dùng cho dashboard chính, đáp án thực nghiệm hay DB."
+    }
+  ]
+}

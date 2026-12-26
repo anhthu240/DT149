@@ -1,0 +1,51 @@
+{
+  "protocol_id": "DT149-TECH-EVAL-2",
+  "protocol_version": "1.0",
+  "written_at": "2026-12-15",
+  "status": "Khóa trước khi chạy (protocol.lock). Script từ chối chạy nếu file này khác bản đã khóa. Bổ sung cho DT149-TECH-EVAL v1 (experiments/tech_eval), không thay thế.",
+  "why": "Bản v1 chỉ chạy lặp trên cùng một file XML, và số đếm đối chiếu dùng chính văn bản policy. Bản v2 đánh giá hệ thống trên dữ liệu khác: (1) lần quét LAB thật thứ hai, (2) đối chiếu chéo với định dạng .gnmap do Nmap ghi độc lập với parser của DT149, (3) bộ dữ liệu tổng hợp có đáp án dựng sẵn theo bảng nhãn viết tay, (4) nhiều lần lỗi ngẫu nhiên, (5) chi phí theo kích thước dữ liệu.",
+  "scope": "Thực nghiệm kỹ thuật, KHÔNG có người tham gia. Không đo Decision Time, KPI Comprehension, Traceability của người. Thời gian máy không phải thời gian ra quyết định. Không ghi SQL Server. Không quét mạng mới (máy ảo LAB không bật vào ngày 2026-12-15).",
+  "datasets": {
+    "D1": {"file": "dt149_s03_official_20261020.xml", "kind": "LAB thật, bằng chứng chính thức S03", "companion": "dt149_s03_official_20261020.gnmap"},
+    "D2": {"file": "dt149_nmap_initial.xml", "kind": "LAB thật, lần quét thử cùng ngày, trước khi khóa policy; không dùng để đặt policy, không dùng cho dashboard hay đáp án; ở đây chỉ là dữ liệu kiểm tra độc lập", "companion": "dt149_nmap_initial.gnmap"},
+    "D3": {"kind": "TỔNG HỢP (synthetic), không phải dữ liệu LAB", "n_scans_per_run": 300, "generator": "src/tech_eval2.py:synthetic_scan", "contents": "1–2 host, 0–40 port mỗi host; tên dịch vụ lấy từ từ vựng bên dưới; có port closed/filtered, port trùng, http qua ssl, port không có thẻ service; khoảng 1/4 số scan không có dịch vụ rủi ro cao để thử nhánh WITHIN → O1"},
+    "D4": {"kind": "TỔNG HỢP, đo chi phí", "sizes_open_ports": [24, 100, 500, 1000, 5000], "repeats": 5}
+  },
+  "policies": {
+    "reported": "1.2-nmap-service-alias",
+    "control": "1.0 (so khớp nguyên văn tên Nmap)",
+    "sensitivity": "1.3-bindshell-variant",
+    "note": "Không gọi bản nào là cải tiến. Khác biệt giữa policy chỉ được mô tả, không kết luận về độ chính xác thực tế vì không có chuẩn đối chứng ngoài LAB."
+  },
+  "oracle_label_table": {
+    "note": "Bảng nhãn viết tay từ văn bản policy, dùng làm đáp án cho D3. Không đọc config/policy.json khi chấm. Lớp: H = rủi ro cao (KPI-1), A = danh mục cho phép, O = khác. Khóa 'name|tunnel'; tunnel rỗng nếu không có.",
+    "1.0": {"telnet|": "H", "ftp|": "H", "rsh|": "H", "rlogin|": "H", "rexec|": "H", "ssh|": "A", "http|": "A", "https|": "A", "http|ssl": "A", "exec|": "O", "login|": "O", "shell|": "O", "bindshell|": "O", "*": "O"},
+    "1.2-nmap-service-alias": {"telnet|": "H", "ftp|": "H", "rsh|": "H", "rlogin|": "H", "rexec|": "H", "exec|": "H", "login|": "H", "shell|": "H", "ssh|": "A", "http|": "A", "https|": "A", "http|ssl": "A", "bindshell|": "O", "*": "O"},
+    "1.3-bindshell-variant": {"telnet|": "H", "ftp|": "H", "rsh|": "H", "rlogin|": "H", "rexec|": "H", "exec|": "H", "login|": "H", "shell|": "H", "bindshell|": "H", "ssh|": "A", "http|": "A", "https|": "A", "http|ssl": "A", "*": "O"},
+    "decision_rule": "Chỉ port state=open, bỏ trùng (ip, giao thức, port). KPI-1 = số port lớp H. KPI-2 = % port không thuộc lớp A, làm tròn 2 chữ số. KPI-1 > 0 → EXCEEDED → O2; KPI-1 = 0 → WITHIN → O1. Không có port open → không có khuyến nghị."
+  },
+  "synthetic_vocabulary": ["telnet", "ftp", "ssh", "http", "https", "exec", "login", "shell", "rsh", "rlogin", "rexec", "bindshell", "smtp", "domain", "rpcbind", "netbios-ssn", "mysql", "postgresql", "vnc", "X11", "irc", "ajp13", "nfs", "java-rmi", "nlockmgr", "(không có thẻ service)"],
+  "runs": {
+    "n": 3,
+    "definition": "1 run = 1 tiến trình Python mới với seed riêng (149, 150, 151) cho D3 và các phép thử lỗi ngẫu nhiên. D1, D2 tất định nên kết quả phải giống nhau giữa các run.",
+    "seeds": [149, 150, 151]
+  },
+  "questions": [
+    {"id": "TQ6", "text": "Trên 2 lần quét LAB thật, danh sách port mở và tên dịch vụ mà parser đọc từ XML có trùng với file .gnmap do Nmap ghi riêng không, và KPI tính từ .gnmap có bằng KPI của pipeline không?"},
+    {"id": "TQ7", "text": "Trên dữ liệu khác với S03 (có đáp án dựng sẵn), pipeline có cho đúng KPI-1, KPI-2, trạng thái, khuyến nghị và danh sách port góp vào KPI-1 không, kể cả nhánh WITHIN chưa từng xuất hiện trong dữ liệu LAB?"},
+    {"id": "TQ8", "text": "Khi file bằng chứng bị sửa ngẫu nhiên 1 byte hoặc bị cắt cụt, hệ thống có luôn báo lỗi thay vì âm thầm cho số liệu như bình thường không?"},
+    {"id": "TQ9", "text": "Chi phí dựng Decision Brief tăng thế nào theo số port mở?"}
+  ],
+  "hypotheses": [
+    {"id": "TH6", "q": "TQ6", "criterion": "D1 và D2: tập (port, tên dịch vụ) từ XML = từ .gnmap (bỏ dấu '?' nhận diện không chắc của .gnmap, ghi nhận riêng); KPI-1, KPI-2 tính từ .gnmap = pipeline cho cả 3 policy.", "threshold": "100% khớp, mọi run"},
+    {"id": "TH7", "q": "TQ7", "criterion": "D3: KPI-1, KPI-2, trạng thái R-S03, khuyến nghị và danh sách port KPI-1 của pipeline = đáp án từ bảng nhãn viết tay, cho 3 policy.", "threshold": "100% (300 scan × 3 policy × 3 run)"},
+    {"id": "TH8", "q": "TQ8", "criterion": "200 lần sửa 1 byte ngẫu nhiên và 100 lần cắt cụt ngẫu nhiên trên bản sao D1: tỷ lệ lần bị phát hiện (integrity khác OK, hoặc parser báo lỗi). Lần nào không bị phát hiện thì ghi lại để phân tích.", "threshold": "100% mỗi run"},
+    {"id": "TH9", "q": "TQ9", "criterion": "D4: median thời gian dựng Decision Brief (policy 1.2) với 1000 port mở.", "threshold": "< 1 s; báo cáo cả đường cong theo kích thước"}
+  ],
+  "descriptive_only": [
+    "Tỷ lệ scan trong D3 mà policy 1.0 và 1.2 cho trạng thái/khuyến nghị khác nhau (độ nhạy theo định nghĩa, không phải độ chính xác).",
+    "KPI và khuyến nghị của D2 so với D1.",
+    "Số finding KPI-1 có nhận diện dịch vụ độ tin cậy thấp (Nmap method=table hoặc conf < 7) và KPI-1 nếu loại chúng ra."
+  ],
+  "not_measured": ["Decision Time của người", "KPI Comprehension của người", "Traceability do người thực hiện"]
+}

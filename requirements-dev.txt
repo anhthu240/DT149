@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+# biểu đồ của thực nghiệm kỹ thuật và data manifest (src/tech_eval.py, src/data_manifest.py)
+matplotlib==3.10.1

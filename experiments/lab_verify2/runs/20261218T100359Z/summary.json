@@ -1,0 +1,145 @@
+{
+  "protocol_sha256": "1fc0ee07c6590f7d0e882d39ba4c9d673a588b9e73b54c32ed55806cc77e366f",
+  "settings": {
+    "banner_timeout_s": 20,
+    "banner_parallel": true,
+    "readiness_gate": "before run 1, port 22 must accept TCP connections at every 30 s check for 600 s in a row"
+  },
+  "d1_sha256": "7b772ca24aa6baa26013f4222eba6de47eb8ede2c425d312ba5765bfd1b005d7",
+  "n_runs": 3,
+  "identical_open_sets": true,
+  "per_run": [
+    {
+      "run": 1,
+      "n_open": 30,
+      "duration_s": 511.3,
+      "d1_fixed_still_open": 23,
+      "d1_fixed": 23,
+      "d1_missing_now": [
+        34572
+      ],
+      "extra_not_in_d1": [
+        3632,
+        6697,
+        8787,
+        39093,
+        45725,
+        50308,
+        59017
+      ],
+      "kpi1_verified_ports": [
+        21,
+        23
+      ],
+      "kpi1_port_only_ports": [
+        513
+      ],
+      "kpi1_lower": 2,
+      "kpi1_upper": 3,
+      "status": "EXCEEDED",
+      "recommended": "O2"
+    },
+    {
+      "run": 2,
+      "n_open": 30,
+      "duration_s": 120.5,
+      "d1_fixed_still_open": 23,
+      "d1_fixed": 23,
+      "d1_missing_now": [
+        34572
+      ],
+      "extra_not_in_d1": [
+        3632,
+        6697,
+        8787,
+        39093,
+        45725,
+        50308,
+        59017
+      ],
+      "kpi1_verified_ports": [
+        21,
+        23
+      ],
+      "kpi1_port_only_ports": [
+        513
+      ],
+      "kpi1_lower": 2,
+      "kpi1_upper": 3,
+      "status": "EXCEEDED",
+      "recommended": "O2"
+    },
+    {
+      "run": 3,
+      "n_open": 30,
+      "duration_s": 349.1,
+      "d1_fixed_still_open": 23,
+      "d1_fixed": 23,
+      "d1_missing_now": [
+        34572
+      ],
+      "extra_not_in_d1": [
+        3632,
+        6697,
+        8787,
+        39093,
+        45725,
+        50308,
+        59017
+      ],
+      "kpi1_verified_ports": [
+        21,
+        23
+      ],
+      "kpi1_port_only_ports": [
+        513
+      ],
+      "kpi1_lower": 2,
+      "kpi1_upper": 3,
+      "status": "EXCEEDED",
+      "recommended": "O2"
+    }
+  ],
+  "services_run1": {
+    "21": "ftp",
+    "22": "ssh",
+    "23": "telnet",
+    "25": "smtp",
+    "53": "no_banner",
+    "80": "http",
+    "111": "no_banner",
+    "139": "no_banner",
+    "445": "no_banner",
+    "512": "other_banner",
+    "513": "port_only:login",
+    "514": "other_banner",
+    "1099": "no_banner",
+    "1524": "other_banner",
+    "2049": "no_banner",
+    "2121": "no_banner",
+    "3306": "other_banner",
+    "3632": "no_banner",
+    "5432": "no_banner",
+    "5900": "other_banner",
+    "6000": "no_banner",
+    "6667": "other_banner",
+    "6697": "other_banner",
+    "8009": "no_banner",
+    "8180": "http",
+    "8787": "no_banner",
+    "39093": "no_banner",
+    "45725": "no_banner",
+    "50308": "no_banner",
+    "59017": "no_banner"
+  },
+  "verdicts": {
+    "LV1": true,
+    "LV2": true,
+    "LV3": false,
+    "LV4": true
+  },
+  "environment": {
+    "python": "3.13.2",
+    "platform": "win32"
+  }
+}

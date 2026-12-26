@@ -1,0 +1,495 @@
+{
+  "started_at": "2026-12-14T15:51:18+00:00",
+  "server": "(localdb)\\DT149Test",
+  "database": "DT149_TEST_SYNC",
+  "policy_version": "1.2-nmap-service-alias",
+  "rounds": [
+    {
+      "round": 1,
+      "rc_init": 0,
+      "rc_ingest": 0,
+      "state": {
+        "evidence": [
+          {
+            "file_name": "dt149_s03_official_20261020.xml",
+            "sha256": "7b772ca24aa6baa26013f4222eba6de47eb8ede2c425d312ba5765bfd1b005d7"
+          }
+        ],
+        "n_findings": 24,
+        "kpis": [
+          {
+            "kpi_id": "KPI-1",
+            "current_value": 6.0,
+            "status": "EXCEEDED",
+            "policy_version": "1.2-nmap-service-alias",
+            "computed_from_evidence_id": 1
+          },
+          {
+            "kpi_id": "KPI-2",
+            "current_value": 91.67,
+            "status": "THRESHOLD_NOT_DEFINED",
+            "policy_version": "1.2-nmap-service-alias",
+            "computed_from_evidence_id": 1
+          }
+        ],
+        "risks": [
+          {
+            "risk_id": "R-S03",
+            "appetite_status": "EXCEEDED"
+          }
+        ],
+        "mapping": [
+          [
+            "KPI-1",
+            1
+          ],
+          [
+            "KPI-1",
+            3
+          ],
+          [
+            "KPI-1",
+            10
+          ],
+          [
+            "KPI-1",
+            11
+          ],
+          [
+            "KPI-1",
+            12
+          ],
+          [
+            "KPI-1",
+            16
+          ],
+          [
+            "KPI-2",
+            1
+          ],
+          [
+            "KPI-2",
+            3
+          ],
+          [
+            "KPI-2",
+            4
+          ],
+          [
+            "KPI-2",
+            5
+          ],
+          [
+            "KPI-2",
+            7
+          ],
+          [
+            "KPI-2",
+            8
+          ],
+          [
+            "KPI-2",
+            9
+          ],
+          [
+            "KPI-2",
+            10
+          ],
+          [
+            "KPI-2",
+            11
+          ],
+          [
+            "KPI-2",
+            12
+          ],
+          [
+            "KPI-2",
+            13
+          ],
+          [
+            "KPI-2",
+            14
+          ],
+          [
+            "KPI-2",
+            15
+          ],
+          [
+            "KPI-2",
+            16
+          ],
+          [
+            "KPI-2",
+            17
+          ],
+          [
+            "KPI-2",
+            18
+          ],
+          [
+            "KPI-2",
+            19
+          ],
+          [
+            "KPI-2",
+            20
+          ],
+          [
+            "KPI-2",
+            21
+          ],
+          [
+            "KPI-2",
+            22
+          ],
+          [
+            "KPI-2",
+            23
+          ],
+          [
+            "KPI-2",
+            24
+          ]
+        ],
+        "options": [
+          "S03-O1",
+          "S03-O2",
+          "S03-O3"
+        ]
+      },
+      "consistency_issues": [],
+      "brief_digest": "607d8733f8807eb7e7d6246ce51de87237473d478603578ecc81b360e6ff547c"
+    },
+    {
+      "round": 2,
+      "rc_init": 0,
+      "rc_ingest": 0,
+      "state": {
+        "evidence": [
+          {
+            "file_name": "dt149_s03_official_20261020.xml",
+            "sha256": "7b772ca24aa6baa26013f4222eba6de47eb8ede2c425d312ba5765bfd1b005d7"
+          }
+        ],
+        "n_findings": 24,
+        "kpis": [
+          {
+            "kpi_id": "KPI-1",
+            "current_value": 6.0,
+            "status": "EXCEEDED",
+            "policy_version": "1.2-nmap-service-alias",
+            "computed_from_evidence_id": 1
+          },
+          {
+            "kpi_id": "KPI-2",
+            "current_value": 91.67,
+            "status": "THRESHOLD_NOT_DEFINED",
+            "policy_version": "1.2-nmap-service-alias",
+            "computed_from_evidence_id": 1
+          }
+        ],
+        "risks": [
+          {
+            "risk_id": "R-S03",
+            "appetite_status": "EXCEEDED"
+          }
+        ],
+        "mapping": [
+          [
+            "KPI-1",
+            1
+          ],
+          [
+            "KPI-1",
+            3
+          ],
+          [
+            "KPI-1",
+            10
+          ],
+          [
+            "KPI-1",
+            11
+          ],
+          [
+            "KPI-1",
+            12
+          ],
+          [
+            "KPI-1",
+            16
+          ],
+          [
+            "KPI-2",
+            1
+          ],
+          [
+            "KPI-2",
+            3
+          ],
+          [
+            "KPI-2",
+            4
+          ],
+          [
+            "KPI-2",
+            5
+          ],
+          [
+            "KPI-2",
+            7
+          ],
+          [
+            "KPI-2",
+            8
+          ],
+          [
+            "KPI-2",
+            9
+          ],
+          [
+            "KPI-2",
+            10
+          ],
+          [
+            "KPI-2",
+            11
+          ],
+          [
+            "KPI-2",
+            12
+          ],
+          [
+            "KPI-2",
+            13
+          ],
+          [
+            "KPI-2",
+            14
+          ],
+          [
+            "KPI-2",
+            15
+          ],
+          [
+            "KPI-2",
+            16
+          ],
+          [
+            "KPI-2",
+            17
+          ],
+          [
+            "KPI-2",
+            18
+          ],
+          [
+            "KPI-2",
+            19
+          ],
+          [
+            "KPI-2",
+            20
+          ],
+          [
+            "KPI-2",
+            21
+          ],
+          [
+            "KPI-2",
+            22
+          ],
+          [
+            "KPI-2",
+            23
+          ],
+          [
+            "KPI-2",
+            24
+          ]
+        ],
+        "options": [
+          "S03-O1",
+          "S03-O2",
+          "S03-O3"
+        ]
+      },
+      "consistency_issues": [],
+      "brief_digest": "607d8733f8807eb7e7d6246ce51de87237473d478603578ecc81b360e6ff547c"
+    }
+  ],
+  "legacy_replay": {
+    "state": {
+      "evidence": [
+        {
+          "file_name": "dt149_s03_official_20261020.xml",
+          "sha256": "7b772ca24aa6baa26013f4222eba6de47eb8ede2c425d312ba5765bfd1b005d7"
+        }
+      ],
+      "n_findings": 24,
+      "kpis": [
+        {
+          "kpi_id": "KPI-1",
+          "current_value": 3.0,
+          "status": "EXCEEDED",
+          "policy_version": "1.0-locked-pre-official-scan",
+          "computed_from_evidence_id": 1
+        },
+        {
+          "kpi_id": "KPI-2",
+          "current_value": 91.67,
+          "status": "THRESHOLD_NOT_DEFINED",
+          "policy_version": "1.0-locked-pre-official-scan",
+          "computed_from_evidence_id": 1
+        }
+      ],
+      "risks": [
+        {
+          "risk_id": "R-S03",
+          "appetite_status": "EXCEEDED"
+        }
+      ],
+      "mapping": [
+        [
+          "KPI-1",
+          1
+        ],
+        [
+          "KPI-1",
+          3
+        ],
+        [
+          "KPI-1",
+          16
+        ],
+        [
+          "KPI-2",
+          1
+        ],
+        [
+          "KPI-2",
+          3
+        ],
+        [
+          "KPI-2",
+          4
+        ],
+        [
+          "KPI-2",
+          5
+        ],
+        [
+          "KPI-2",
+          7
+        ],
+        [
+          "KPI-2",
+          8
+        ],
+        [
+          "KPI-2",
+          9
+        ],
+        [
+          "KPI-2",
+          10
+        ],
+        [
+          "KPI-2",
+          11
+        ],
+        [
+          "KPI-2",
+          12
+        ],
+        [
+          "KPI-2",
+          13
+        ],
+        [
+          "KPI-2",
+          14
+        ],
+        [
+          "KPI-2",
+          15
+        ],
+        [
+          "KPI-2",
+          16
+        ],
+        [
+          "KPI-2",
+          17
+        ],
+        [
+          "KPI-2",
+          18
+        ],
+        [
+          "KPI-2",
+          19
+        ],
+        [
+          "KPI-2",
+          20
+        ],
+        [
+          "KPI-2",
+          21
+        ],
+        [
+          "KPI-2",
+          22
+        ],
+        [
+          "KPI-2",
+          23
+        ],
+        [
+          "KPI-2",
+          24
+        ]
+      ],
+      "options": [
+        "S03-O1",
+        "S03-O2",
+        "S03-O3"
+      ]
+    },
+    "consistency_issues": [
+      "KPI-1: DB lưu 3, tính lại theo policy 1.2-nmap-service-alias = 6.",
+      "KPI-1: DB ghi policy 1.0-locked-pre-official-scan, policy hiện hành 1.2-nmap-service-alias.",
+      "KPI-2: DB ghi policy 1.0-locked-pre-official-scan, policy hiện hành 1.2-nmap-service-alias.",
+      "KPI-1: liên kết KPI→Finding trong DB (3) khác tính lại (6)."
+    ]
+  },
+  "legacy_matches_real_db_export": {
+    "export": "DT149_pre_sync_policy1.0_20261214T154910Z.json",
+    "equal": true,
+    "real_mapping_rows": 25,
+    "test_mapping_rows": 25
+  },
+  "checks": {
+    "commands_succeeded": true,
+    "idempotent_state": true,
+    "no_duplicate_evidence": true,
+    "db_matches_policy": true,
+    "sql_kpis_equal_xml": true,
+    "sql_risk_equals_xml": true,
+    "sql_digest_equals_xml_digest": true,
+    "legacy_state_flagged_before_sync": true,
+    "legacy_replay_equals_real_db": true
+  },
+  "xml_kpis": {
+    "KPI-1": 6.0,
+    "KPI-2": 91.67
+  },
+  "sql_kpis": {
+    "KPI-1": 6.0,
+    "KPI-2": 91.67
+  },
+  "passed": true,
+  "dropped": true
+}

@@ -1,0 +1,59 @@
+{
+  "catalog_version": "1.0",
+  "note": "Danh mục 4 kịch bản DT149. Phase/vai trò lấy từ research_design_and_midterm_scope.md mục 7 và paper_replication_sheet.md mục 22, đối chiếu Table 1 (p. 3) và Table 2 (p. 5–7) của Harel & Carmeli (2025). Chỉ kịch bản có evidence_status = READY mới được tính KPI và đưa vào dashboard/thực nghiệm. Không có dữ liệu nào trong file này là kết quả đo.",
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "title_vi": "Lộ thông tin đăng nhập qua Telnet",
+      "risk_id": "R-S01",
+      "risk_title_vi": "Rủi ro lộ thông tin đăng nhập",
+      "evidence_source": "Wireshark/tcpdump .pcap bắt phiên Telnet giữa 2 VM trong mạng Host-only (tài khoản thử nghiệm của lab, không dùng mật khẩu thật).",
+      "phase": "Routine",
+      "board_role": "Controlling & Monitoring",
+      "phase_rule": "Routine: phát hiện điểm yếu cấu hình (giao thức không mã hóa) trước sự cố; chưa có bằng chứng bị khai thác.",
+      "role_rule": "Table 1, Routine × Controlling & Monitoring: rà soát security posture và controls.",
+      "required_evidence": ["File .pcap gốc + SHA-256", "Lệnh/điều kiện bắt gói", "Ghi chú tài khoản thử nghiệm"],
+      "evidence_status": "WAITING_FOR_EVIDENCE"
+    },
+    {
+      "scenario_id": "S02",
+      "title_vi": "Rủi ro xác thực Windows",
+      "risk_id": "R-S02",
+      "risk_title_vi": "Rủi ro xác thực bất thường",
+      "evidence_source": "Windows Security Event Log (4624/4625/4648) xuất .evtx từ VM Windows trong lab.",
+      "phase": "Routine",
+      "phase_conditional": "Under Attack chỉ khi evidence có CHUỖI 4625 lặp lại trong thời gian ngắn từ cùng nguồn/vào cùng tài khoản; ngưỡng lặp lại phải chốt trước khi thu log.",
+      "board_role": "Controlling & Monitoring",
+      "phase_rule": "Một event 4624/4625/4648 riêng lẻ không chứng minh có tấn công.",
+      "role_rule": "Table 1, Controlling & Monitoring: Routine rà soát controls; Under Attack giám sát phản ứng.",
+      "required_evidence": ["File .evtx gốc từ VM lab + SHA-256", "Ngưỡng 'lặp lại' chốt trước", "Mô tả thao tác sinh log"],
+      "evidence_status": "WAITING_FOR_EVIDENCE"
+    },
+    {
+      "scenario_id": "S03",
+      "title_vi": "Phơi lộ dịch vụ mạng",
+      "risk_id": "R-S03",
+      "risk_title_vi": "Rủi ro phơi lộ dịch vụ mạng",
+      "evidence_source": "Nmap -sV từ Kali tới Metasploitable 2 qua mạng Host-only (XML + .nmap + SHA-256).",
+      "phase": "Routine",
+      "board_role": "Advising & Guidance",
+      "phase_rule": "Quét chủ động để biết bề mặt tấn công; chưa có sự cố.",
+      "role_rule": "Table 1, Routine × Advising & Guidance: định hướng chiến lược và risk appetite; câu hỏi board là ưu tiên nguồn lực.",
+      "required_evidence": ["data/raw/nmap/dt149_s03_official_*.xml", "official_sha256.txt"],
+      "evidence_status": "READY"
+    },
+    {
+      "scenario_id": "S04",
+      "title_vi": "Phát hiện và xử lý mã độc (EICAR)",
+      "risk_id": "R-S04",
+      "risk_title_vi": "Rủi ro mã độc trên máy trạm",
+      "evidence_source": "Microsoft Defender event log (1116/1117) và lịch sử quarantine trên VM Windows trong lab, kích hoạt bằng file kiểm thử EICAR (vô hại).",
+      "phase": "Under Attack → Recovery",
+      "board_role": "Controlling & Monitoring + Advising & Guidance",
+      "phase_rule": "Under Attack = lúc Defender phát hiện; Recovery = sau quarantine và review.",
+      "role_rule": "Table 1: Under Attack × Advising (quyết định cô lập/truyền thông); Recovery × Controlling (post-incident review).",
+      "required_evidence": ["Defender event log xuất từ VM + SHA-256", "Thời điểm phát hiện và quarantine", "Ghi chú: EICAR không phải malware thật"],
+      "evidence_status": "WAITING_FOR_EVIDENCE"
+    }
+  ]
+}

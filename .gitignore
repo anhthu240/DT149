@@ -1,0 +1,33 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Generated submission & handoff bundles (built via src.handoff / src.package)
+DT149_HANDOFF/
+DT149_HANDOFF.zip
+dist/
+
+# Node / temporary / OS files
+node_modules/
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,673 @@
+{
+  "protocol_sha256": "cbe1fd25a66d20608239a395039956e17c9cdb40dc08f8e39c0cb39233ba8d87",
+  "n_runs": 3,
+  "seeds": [
+    149,
+    150,
+    151
+  ],
+  "pids": [
+    8560,
+    7872,
+    25152
+  ],
+  "E1": {
+    "D1": {
+      "xml": "dt149_s03_official_20261020.xml",
+      "xml_sha256": "7b772ca24aa6baa26013f4222eba6de47eb8ede2c425d312ba5765bfd1b005d7",
+      "gnmap_sha256": "32ee7117c6cea2540085b6f22592cc11a87dcbd8bfd648a250950c9914596618",
+      "n_open_xml": 24,
+      "n_open_gnmap": 24,
+      "port_service_match": true,
+      "only_in_xml": [],
+      "only_in_gnmap": [],
+      "gnmap_uncertain": [
+        [
+          513,
+          "login"
+        ]
+      ],
+      "integrity": "OK",
+      "reference_status": "OK",
+      "kpi1_low_confidence": [
+        {
+          "port": 513,
+          "service": "login",
+          "method": "table",
+          "conf": 3
+        }
+      ],
+      "kpi1_without_low_confidence": 5.0,
+      "policies": {
+        "1.0": {
+          "pipeline": {
+            "n_open": 24,
+            "KPI-1": 3.0,
+            "KPI-2": 91.67,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "gnmap_oracle": {
+            "n_open": 24,
+            "KPI-1": 3.0,
+            "KPI-2": 91.67,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "match": true
+        },
+        "1.2-nmap-service-alias": {
+          "pipeline": {
+            "n_open": 24,
+            "KPI-1": 6.0,
+            "KPI-2": 91.67,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                512
+              ],
+              [
+                "192.168.182.103",
+                513
+              ],
+              [
+                "192.168.182.103",
+                514
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "gnmap_oracle": {
+            "n_open": 24,
+            "KPI-1": 6.0,
+            "KPI-2": 91.67,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                512
+              ],
+              [
+                "192.168.182.103",
+                513
+              ],
+              [
+                "192.168.182.103",
+                514
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "match": true
+        },
+        "1.3-bindshell-variant": {
+          "pipeline": {
+            "n_open": 24,
+            "KPI-1": 7.0,
+            "KPI-2": 91.67,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                512
+              ],
+              [
+                "192.168.182.103",
+                513
+              ],
+              [
+                "192.168.182.103",
+                514
+              ],
+              [
+                "192.168.182.103",
+                1524
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "gnmap_oracle": {
+            "n_open": 24,
+            "KPI-1": 7.0,
+            "KPI-2": 91.67,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                512
+              ],
+              [
+                "192.168.182.103",
+                513
+              ],
+              [
+                "192.168.182.103",
+                514
+              ],
+              [
+                "192.168.182.103",
+                1524
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "match": true
+        }
+      }
+    },
+    "D2": {
+      "xml": "dt149_nmap_initial.xml",
+      "xml_sha256": "9b415f1702bddec88a08ee188007f97119c45bc56cdcfaa74633d3e7faff295a",
+      "gnmap_sha256": "624c40a9a24a2bcd65b7bcd063575cda2f9ce74df393c487ba0f67c182bd602b",
+      "n_open_xml": 23,
+      "n_open_gnmap": 23,
+      "port_service_match": true,
+      "only_in_xml": [],
+      "only_in_gnmap": [],
+      "gnmap_uncertain": [
+        [
+          25,
+          "smtp"
+        ],
+        [
+          513,
+          "login"
+        ]
+      ],
+      "integrity": "OK",
+      "reference_status": "NOT_LISTED",
+      "kpi1_low_confidence": [
+        {
+          "port": 513,
+          "service": "login",
+          "method": "table",
+          "conf": 3
+        }
+      ],
+      "kpi1_without_low_confidence": 5.0,
+      "policies": {
+        "1.0": {
+          "pipeline": {
+            "n_open": 23,
+            "KPI-1": 3.0,
+            "KPI-2": 91.3,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "gnmap_oracle": {
+            "n_open": 23,
+            "KPI-1": 3.0,
+            "KPI-2": 91.3,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "match": true
+        },
+        "1.2-nmap-service-alias": {
+          "pipeline": {
+            "n_open": 23,
+            "KPI-1": 6.0,
+            "KPI-2": 91.3,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                512
+              ],
+              [
+                "192.168.182.103",
+                513
+              ],
+              [
+                "192.168.182.103",
+                514
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "gnmap_oracle": {
+            "n_open": 23,
+            "KPI-1": 6.0,
+            "KPI-2": 91.3,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                512
+              ],
+              [
+                "192.168.182.103",
+                513
+              ],
+              [
+                "192.168.182.103",
+                514
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "match": true
+        },
+        "1.3-bindshell-variant": {
+          "pipeline": {
+            "n_open": 23,
+            "KPI-1": 7.0,
+            "KPI-2": 91.3,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                512
+              ],
+              [
+                "192.168.182.103",
+                513
+              ],
+              [
+                "192.168.182.103",
+                514
+              ],
+              [
+                "192.168.182.103",
+                1524
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "gnmap_oracle": {
+            "n_open": 23,
+            "KPI-1": 7.0,
+            "KPI-2": 91.3,
+            "status": "EXCEEDED",
+            "recommended": "O2",
+            "kpi1_ports": [
+              [
+                "192.168.182.103",
+                21
+              ],
+              [
+                "192.168.182.103",
+                23
+              ],
+              [
+                "192.168.182.103",
+                512
+              ],
+              [
+                "192.168.182.103",
+                513
+              ],
+              [
+                "192.168.182.103",
+                514
+              ],
+              [
+                "192.168.182.103",
+                1524
+              ],
+              [
+                "192.168.182.103",
+                2121
+              ]
+            ]
+          },
+          "match": true
+        }
+      }
+    }
+  },
+  "E1_identical_across_runs": true,
+  "E2": [
+    {
+      "n": 300,
+      "agree": {
+        "1.0": 300,
+        "1.2-nmap-service-alias": 300,
+        "1.3-bindshell-variant": 300
+      },
+      "n_mismatches": 0,
+      "status_counts": {
+        "1.0": {
+          "EXCEEDED": 194,
+          "WITHIN": 103,
+          "None": 3
+        },
+        "1.2-nmap-service-alias": {
+          "EXCEEDED": 203,
+          "WITHIN": 94,
+          "None": 3
+        },
+        "1.3-bindshell-variant": {
+          "EXCEEDED": 204,
+          "WITHIN": 93,
+          "None": 3
+        }
+      },
+      "decision_differs_1.0_vs_1.2": 9,
+      "decision_differs_1.2_vs_1.3": 1,
+      "records_closed_or_filtered": 1131,
+      "records_duplicate": 77,
+      "records_ssl_http": 88,
+      "records_no_service": 342,
+      "mismatches": []
+    },
+    {
+      "n": 300,
+      "agree": {
+        "1.0": 300,
+        "1.2-nmap-service-alias": 300,
+        "1.3-bindshell-variant": 300
+      },
+      "n_mismatches": 0,
+      "status_counts": {
+        "1.0": {
+          "EXCEEDED": 197,
+          "WITHIN": 96,
+          "None": 7
+        },
+        "1.2-nmap-service-alias": {
+          "EXCEEDED": 209,
+          "WITHIN": 84,
+          "None": 7
+        },
+        "1.3-bindshell-variant": {
+          "EXCEEDED": 210,
+          "WITHIN": 83,
+          "None": 7
+        }
+      },
+      "decision_differs_1.0_vs_1.2": 12,
+      "decision_differs_1.2_vs_1.3": 1,
+      "records_closed_or_filtered": 1115,
+      "records_duplicate": 69,
+      "records_ssl_http": 87,
+      "records_no_service": 323,
+      "mismatches": []
+    },
+    {
+      "n": 300,
+      "agree": {
+        "1.0": 300,
+        "1.2-nmap-service-alias": 300,
+        "1.3-bindshell-variant": 300
+      },
+      "n_mismatches": 0,
+      "status_counts": {
+        "1.0": {
+          "EXCEEDED": 200,
+          "WITHIN": 92,
+          "None": 8
+        },
+        "1.2-nmap-service-alias": {
+          "EXCEEDED": 209,
+          "WITHIN": 83,
+          "None": 8
+        },
+        "1.3-bindshell-variant": {
+          "EXCEEDED": 212,
+          "WITHIN": 80,
+          "None": 8
+        }
+      },
+      "decision_differs_1.0_vs_1.2": 9,
+      "decision_differs_1.2_vs_1.3": 3,
+      "records_closed_or_filtered": 1091,
+      "records_duplicate": 65,
+      "records_ssl_http": 81,
+      "records_no_service": 354,
+      "mismatches": []
+    }
+  ],
+  "E3": [
+    {
+      "flip": {
+        "n": 200,
+        "detected_stored_sha": 200,
+        "detected_reference": 200,
+        "parse_error": 143,
+        "would_change_kpi_if_unchecked": 3,
+        "undetected": []
+      },
+      "truncate": {
+        "n": 100,
+        "detected_stored_sha": 100,
+        "detected_reference": 100,
+        "parse_error": 100,
+        "undetected": []
+      }
+    },
+    {
+      "flip": {
+        "n": 200,
+        "detected_stored_sha": 200,
+        "detected_reference": 200,
+        "parse_error": 143,
+        "would_change_kpi_if_unchecked": 1,
+        "undetected": []
+      },
+      "truncate": {
+        "n": 100,
+        "detected_stored_sha": 100,
+        "detected_reference": 100,
+        "parse_error": 100,
+        "undetected": []
+      }
+    },
+    {
+      "flip": {
+        "n": 200,
+        "detected_stored_sha": 200,
+        "detected_reference": 200,
+        "parse_error": 151,
+        "would_change_kpi_if_unchecked": 4,
+        "undetected": []
+      },
+      "truncate": {
+        "n": 100,
+        "detected_stored_sha": 100,
+        "detected_reference": 100,
+        "parse_error": 100,
+        "undetected": []
+      }
+    }
+  ],
+  "E4": [
+    {
+      "open_ports": 24,
+      "median_s_by_run": [
+        0.0285,
+        0.0193,
+        0.0128
+      ],
+      "peak_mib_max": 0.1
+    },
+    {
+      "open_ports": 100,
+      "median_s_by_run": [
+        0.0707,
+        0.0359,
+        0.0302
+      ],
+      "peak_mib_max": 0.24
+    },
+    {
+      "open_ports": 500,
+      "median_s_by_run": [
+        0.1912,
+        0.1626,
+        0.1395
+      ],
+      "peak_mib_max": 1.1
+    },
+    {
+      "open_ports": 1000,
+      "median_s_by_run": [
+        0.4251,
+        0.3599,
+        0.2943
+      ],
+      "peak_mib_max": 2.15
+    },
+    {
+      "open_ports": 5000,
+      "median_s_by_run": [
+        3.6243,
+        3.5031,
+        3.2723
+      ],
+      "peak_mib_max": 11.0
+    }
+  ],
+  "E4_median_1000_s": 0.3599,
+  "verdicts": {
+    "TH6": true,
+    "TH7": true,
+    "TH8": true,
+    "TH9": true
+  },
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "dt149_nmap_initial.xml": {
+    "role": "quét thử trước khi khóa policy (pilot) – KHÔNG dùng",
+    "hosts": 1,
+    "ports_listed": 23,
+    "open": 23,
+    "state_counts": {
+      "open": 23
+    },
+    "duplicates_ip_protocol_port": 0,
+    "missing_in_open_ports": {
+      "ip_address": 0,
+      "protocol": 0,
+      "port": 0,
+      "state": 0,
+      "service_name": 1,
+      "product": 7,
+      "version": 11
+    },
+    "service_method": {
+      "probed": 20,
+      "table": 2,
+      "(none)": 1
+    },
+    "services": {
+      "ftp": 2,
+      "netbios-ssn": 2,
+      "ssh": 1,
+      "telnet": 1,
+      "smtp": 1,
+      "domain": 1,
+      "http": 1,
+      "rpcbind": 1,
+      "exec": 1,
+      "login": 1,
+      "shell": 1,
+      "java-rmi": 1,
+      "bindshell": 1,
+      "nfs": 1,
+      "mysql": 1,
+      "postgresql": 1,
+      "vnc": 1,
+      "X11": 1,
+      "irc": 1,
+      "(không nhận diện)": 1,
+      "nlockmgr": 1
+    },
+    "scan_args": "/usr/lib/nmap/nmap --privileged -sV -oA dt149_nmap_initial 192.168.182.103",
+    "scanner_version": "7.99",
+    "scan_started_at": "2026-10-20 01:42:42+00:00"
+  },
+  "dt149_s03_official_20261020.xml": {
+    "role": "bằng chứng chính thức (S03)",
+    "hosts": 1,
+    "ports_listed": 24,
+    "open": 24,
+    "state_counts": {
+      "open": 24
+    },
+    "duplicates_ip_protocol_port": 0,
+    "missing_in_open_ports": {
+      "ip_address": 0,
+      "protocol": 0,
+      "port": 0,
+      "state": 0,
+      "service_name": 1,
+      "product": 6,
+      "version": 12
+    },
+    "service_method": {
+      "probed": 22,
+      "table": 1,
+      "(none)": 1
+    },
+    "services": {
+      "ftp": 2,
+      "netbios-ssn": 2,
+      "ssh": 1,
+      "telnet": 1,
+      "smtp": 1,
+      "domain": 1,
+      "http": 1,
+      "rpcbind": 1,
+      "exec": 1,
+      "login": 1,
+      "shell": 1,
+      "java-rmi": 1,
+      "bindshell": 1,
+      "nfs": 1,
+      "mysql": 1,
+      "postgresql": 1,
+      "vnc": 1,
+      "X11": 1,
+      "irc": 1,
+      "ajp13": 1,
+      "(không nhận diện)": 1,
+      "nlockmgr": 1
+    },
+    "scan_args": "/usr/lib/nmap/nmap -sV -oA dt149_s03_official_20261020 192.168.182.103",
+    "scanner_version": "7.99",
+    "scan_started_at": "2026-10-20 03:54:16+00:00"
+  },
+  "policy_groups_official": {
+    "policy_version": "1.2-nmap-service-alias",
+    "rủi ro cao (KPI-1)": 6,
+    "danh mục cho phép": 2,
+    "ngoài danh mục, không thuộc nhóm rủi ro cao": 16
+  },
+  "split": "Không áp dụng – không huấn luyện mô hình dự đoán (no predictive model is trained).",
+  "generated_at": "2026-12-15T06:09:24+00:00"
+}

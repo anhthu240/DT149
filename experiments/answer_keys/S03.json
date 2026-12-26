@@ -1,0 +1,97 @@
+{
+  "scenario_id": "S03",
+  "task_version": "1.0",
+  "locked_files_sha256": {
+    "experiments/protocol.json": "69be71ba7c74a1f3b40cda5b287f4d458f04d72945a6736f749beff312fe1b10",
+    "config/policy.json": "7be74cd9c27606acf83b54726090b19d54f5b06c8c1c288f38adda6359a4bfd0",
+    "config/scenarios.json": "b30f08bd689048b3beecf9437e3b9af5a064e8e49c30fd932118d38441ec2e62",
+    "experiments/tasks/S03.json": "7836db31217a5369835f256ebad72d292e5039f90ebc7f62489f6a08377590f0"
+  },
+  "locked_at": "2026-12-14T15:52:49+00:00",
+  "locked_from_source": "xml",
+  "policy_version": "1.2-nmap-service-alias",
+  "brief_digest": "607d8733f8807eb7e7d6246ce51de87237473d478603578ecc81b360e6ff547c",
+  "evidence_file": "dt149_s03_official_20261020.xml",
+  "evidence_sha256": "7b772ca24aa6baa26013f4222eba6de47eb8ede2c425d312ba5765bfd1b005d7",
+  "answer_key": {
+    "C1": {
+      "section": "comprehension",
+      "type": "choice",
+      "correct": [
+        "R-S03"
+      ]
+    },
+    "C2": {
+      "section": "comprehension",
+      "type": "choice",
+      "correct": [
+        "EXCEEDED"
+      ]
+    },
+    "C3": {
+      "section": "comprehension",
+      "type": "number",
+      "correct": [
+        6.0
+      ]
+    },
+    "C4": {
+      "section": "comprehension",
+      "type": "choice",
+      "correct": [
+        "confidentiality_integrity"
+      ]
+    },
+    "C5": {
+      "section": "comprehension",
+      "type": "choice",
+      "correct": [
+        "Routine"
+      ]
+    },
+    "T1": {
+      "section": "traceability",
+      "type": "choice",
+      "correct": [
+        "R-S03"
+      ]
+    },
+    "T2": {
+      "section": "traceability",
+      "type": "choice",
+      "correct": [
+        "KPI-1"
+      ]
+    },
+    "T3": {
+      "section": "traceability",
+      "type": "number",
+      "correct": [
+        21,
+        23,
+        512,
+        513,
+        514,
+        2121
+      ]
+    },
+    "T4": {
+      "section": "traceability",
+      "type": "choice",
+      "correct": [
+        "dt149_s03_official_20261020.xml",
+        "dt149_s03_official_20261020.nmap"
+      ]
+    },
+    "decision": {
+      "reference": "O2",
+      "acceptable": [
+        "O3"
+      ],
+      "not_recommended": [
+        "O1"
+      ]
+    }
+  },
+  "answer_key_digest": "7a1b94d87a74755c438e84999a1a3664d10a0abb907a77e44943c33bd8591ed9"
+}

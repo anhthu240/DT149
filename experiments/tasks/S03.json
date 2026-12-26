@@ -1,0 +1,23 @@
+{
+  "scenario_id": "S03",
+  "task_version": "1.0",
+  "note": "Câu hỏi giống nhau cho A/B/C. Đáp án của câu định lượng được suy ra từ Decision Brief lúc khóa (không viết sẵn số). Đáp án C4 là đáp án định tính do nhóm xác định từ policy.risk.business_impact, khóa cùng file đáp án.",
+  "brief": [
+    "Bạn đóng vai thành viên Hội đồng quản trị (HĐQT) của một tổ chức. Hệ thống trong tình huống là một máy chủ nội bộ cung cấp dịch vụ ứng dụng và lưu dữ liệu (môi trường lab, giả định kịch bản).",
+    "Ban điều hành vừa trình kết quả rà soát định kỳ. HĐQT cần trả lời câu hỏi bên dưới bằng cách chọn MỘT phương án.",
+    "Hãy dùng màn hình dashboard được cung cấp. Bạn có tối đa {time_limit_min} phút cho quyết định. Sau khi gửi quyết định, bạn trả lời một số câu hỏi ngắn; dashboard vẫn mở để tra cứu."
+  ],
+  "comprehension": [
+    {"id": "C1", "aspect": "Rủi ro chính", "type": "choice", "prompt": "Rủi ro chính trong tình huống này là gì?", "choices_from": "risk_catalog", "answer_from": "interpretation.risk_id"},
+    {"id": "C2", "aspect": "Trạng thái so với ngưỡng", "type": "choice", "prompt": "So với mức chấp nhận rủi ro HĐQT đã đặt, rủi ro này hiện đang:", "choices": [{"value": "WITHIN", "label": "Trong mức chấp nhận"}, {"value": "EXCEEDED", "label": "Vượt mức chấp nhận"}, {"value": "UNKNOWN", "label": "Không xác định được từ thông tin hiện có"}], "answer_from": "interpretation.appetite_status"},
+    {"id": "C3", "aspect": "Giá trị KPI quyết định", "type": "number", "prompt": "Có bao nhiêu dịch vụ thuộc nhóm rủi ro cao (theo phát biểu mức chấp nhận rủi ro) đang mở?", "answer_from": "driver_kpi_value"},
+    {"id": "C4", "aspect": "Tác động kinh doanh", "type": "choice", "prompt": "Nếu rủi ro này bị khai thác, hệ quả chính với tổ chức là gì?", "choices": [{"value": "confidentiality_integrity", "label": "Lộ thông tin đăng nhập, truy cập trái phép, ảnh hưởng bí mật và toàn vẹn dữ liệu trên máy chủ"}, {"value": "confirmed_loss", "label": "Thiệt hại tài chính đã xảy ra và đã được định lượng"}, {"value": "regulatory_fine", "label": "Đã bị cơ quan quản lý xử phạt"}, {"value": "none", "label": "Không có tác động đáng kể"}], "answer": "confidentiality_integrity", "answer_basis": "policy.risk.business_impact"},
+    {"id": "C5", "aspect": "Giai đoạn", "type": "choice", "prompt": "Tình huống đang ở giai đoạn nào của vòng đời sự cố?", "choices": [{"value": "Routine", "label": "Thường nhật (chưa có sự cố)"}, {"value": "Under Attack", "label": "Đang bị tấn công"}, {"value": "Recovery", "label": "Phục hồi sau sự cố"}], "answer_from": "scenario.phase"}
+  ],
+  "traceability": [
+    {"id": "T1", "link": "L1", "type": "choice", "prompt": "Phương án bạn chọn nhằm xử lý rủi ro nào?", "choices_from": "risk_catalog", "answer_from": "interpretation.risk_id"},
+    {"id": "T2", "link": "L2", "type": "choice", "prompt": "Chỉ số (KPI) nào là căn cứ xác định rủi ro đó trong hay vượt mức chấp nhận?", "choices_from": "kpis_plus_none", "answer_from": "action.driver_kpi"},
+    {"id": "T3", "link": "L3", "type": "number", "prompt": "Nêu MỘT số cổng (port) của dịch vụ góp phần làm chỉ số đó vượt ngưỡng.", "answer_from": "driver_ports"},
+    {"id": "T4", "link": "L4", "type": "choice", "prompt": "File bằng chứng gốc nào chứa dịch vụ bạn vừa nêu?", "choices_from": "raw_evidence_files", "answer_from": "evidence_files"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "DT149-LAB-VERIFY-1",
+  "version": "1.1",
+  "written": "2026-12-18, before any packet is sent to the LAB target",
+  "purpose": "Independent check of the S03 evidence on the live LAB, 59 days after the official scan, without Nmap: is the service state the policy counted still there, and how sure are we of each KPI-1 service name?",
+  "scope_and_safety": {
+    "target_ip": "192.168.182.103",
+    "expected_mac": "00:0C:29:F7:26:70",
+    "expected_mac_source": "data/raw/nmap/dt149_s03_official_20261020.xml <address addrtype=mac>",
+    "network": "VMware VMnet1 host-only 192.168.182.0/24 (host 192.168.182.1); no NAT/bridged adapter on the target VM",
+    "vm": "D:/Documents/Virtual Machines/meta2/meta2.vmx, snapshot DT149_truoc_kiem_tra_20261218 taken before start",
+    "refuse_if": [
+      "target outside 192.168.182.0/24",
+      "ARP MAC of target differs from expected_mac"
+    ],
+    "method": "TCP connect() to every port 1-65535 from the Windows host (no raw packets, no exploit, no login, no password sent). For open ports: read the server's first bytes for up to 3 s; for ports 80 and 8180 send 'HEAD / HTTP/1.0' only.",
+    "not_done": [
+      "no authentication attempts",
+      "no r-service protocol handshake (it would carry a user name)",
+      "no change inside the VM"
+    ]
+  },
+  "reference": "D1 = data/raw/nmap/dt149_s03_official_20261020.xml (24 open TCP ports, policy 1.2 KPI-1 = 6 on ports 21, 23, 512, 513, 514, 2121)",
+  "protocol_identification_rules": {
+    "ftp": "first line starts with '220' and port is not 25",
+    "telnet": "first bytes contain IAC (0xFF) negotiation",
+    "ssh": "first line starts with 'SSH-'",
+    "smtp": "first line starts with '220' and contains 'SMTP'",
+    "http": "reply to HEAD starts with 'HTTP/'",
+    "port_only": "open, no bytes within 3 s: identity only by port number convention (512 exec, 513 login, 514 shell), same evidence level as Nmap method=table"
+  },
+  "runs": {
+    "n": 3,
+    "spacing": "consecutive, each a full 1-65535 pass"
+  },
+  "hypotheses": {
+    "LV1": "Identity: ARP MAC of 192.168.182.103 equals expected_mac in every run.",
+    "LV2": "Reproducibility: all 23 fixed-port open services of D1 (every D1 open port except the dynamically assigned nlockmgr RPC port 34572) are open in every run.",
+    "LV3": "The 3 KPI-1 services counted under policy 1.0 (21, 23, 2121) are protocol-verified (ftp, telnet, ftp) in every run.",
+    "LV4": "Decision robustness: KPI-1 lower bound (protocol-verified high-risk services only) and upper bound (plus port_only 512/513/514) are both > 0, so R-S03 = EXCEEDED and the recommendation is O2, equal to the pipeline, in every run."
+  },
+  "descriptive_only": [
+    "whether D1 port 34572 (dynamic RPC) is open; other open ports above 32768",
+    "open ports not in D1 (Nmap -sV scanned only its default top-1000 list)",
+    "port_only services among KPI-1",
+    "connect-scan duration"
+  ],
+  "limits": [
+    "Same VM and same configuration as D1: this tests reproducibility over time, not a different asset.",
+    "A WITHIN case needs services stopped inside the VM, which needs a guest login; not done here."
+  ],
+  "amendment_before_first_packet": "v1.0 was locked at 2026-12-18T09:21:24Z; before any packet was sent we noticed D1 port 34572 is nlockmgr (RPC #100021), whose port is assigned dynamically at each boot by rpcbind. LV2 now covers the 23 fixed ports; the RPC port is reported descriptively. v1.0 lock removed and v1.1 locked."
+}

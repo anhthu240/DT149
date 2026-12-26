@@ -1,0 +1,52 @@
+{
+  "protocol_id": "DT149-TECH-EVAL",
+  "protocol_version": "1.0",
+  "written_at": "2026-12-15",
+  "status": "Khóa trước khi chạy. Script từ chối chạy nếu file này khác bản đã khóa (protocol.lock).",
+  "scope": "Thực nghiệm kỹ thuật tự động trên bằng chứng LAB S03 (Nmap XML chính thức). KHÔNG có người tham gia. Không đo Decision Time và KPI Comprehension của con người; thời gian máy xử lý không phải thời gian ra quyết định.",
+  "data_source": "xml",
+  "evidence_file": "dt149_s03_official_20261020.xml",
+  "reported_policy": "1.2-nmap-service-alias",
+  "baseline_policy": "1.0 (so khớp nguyên văn tên dịch vụ Nmap, cùng danh sách dịch vụ đã khóa trước khi quét)",
+  "variant_policies": ["1.3-bindshell-variant"],
+  "policy_role_note": "1.2 là bản báo cáo. 1.0 và 1.3 chỉ là đối chứng/độ nhạy; không gọi bản nào là cải tiến khi chưa có bằng chứng ngoài lab.",
+  "runs": {
+    "n": 5,
+    "minimum": 3,
+    "definition": "1 run = 1 tiến trình Python mới (python -m src.tech_eval --run k): đọc lại XML từ đĩa, tính lại KPI/rủi ro/khuyến nghị/truy vết cho 3 policy, render dashboard A/B/C, chạy bộ lỗi tiêm, ghi run_k.json. Không chia sẻ bộ nhớ hay cache giữa các run.",
+    "seed": "Không áp dụng: pipeline tất định, không có bước ngẫu nhiên. Seed 149 chỉ dùng cho bootstrap CI của thời gian máy."
+  },
+  "questions": [
+    {"id": "TQ1", "text": "KPI do pipeline tính có đúng bằng đếm độc lập trực tiếp từ XML theo đúng định nghĩa policy không?"},
+    {"id": "TQ2", "text": "Trạng thái rủi ro và khuyến nghị có ổn định giữa các run và giữa các phiên bản policy (1.0 / 1.2 / 1.3) không?"},
+    {"id": "TQ3", "text": "Mỗi finding góp vào KPI có truy được tới dòng <port> trong file XML gốc với SHA-256 khớp không, và dashboard A/B/C cung cấp bao nhiêu mắt xích truy vết cho người xem?"},
+    {"id": "TQ4", "text": "Hệ thống có phát hiện các lỗi dữ liệu/cấu hình được tiêm vào thay vì âm thầm cho kết quả sai không?"},
+    {"id": "TQ5", "text": "Chi phí tính toán (thời gian, bộ nhớ) có đủ nhỏ để chạy trên một laptop sinh viên không?"}
+  ],
+  "hypotheses": [
+    {"id": "TH1", "q": "TQ1", "criterion": "KPI-1 và KPI-2 của pipeline = đếm độc lập, cho cả 3 policy, ở mọi run.", "threshold": "100% khớp"},
+    {"id": "TH2", "q": "TQ2", "criterion": "Cùng digest Decision Brief ở mọi run; R-S03 và khuyến nghị giống nhau giữa 3 policy.", "threshold": "5/5 run cùng digest; 3/3 policy cùng trạng thái và khuyến nghị"},
+    {"id": "TH3a", "q": "TQ3", "criterion": "Tỷ lệ finding góp vào KPI-1 có dòng XML khớp port + tên dịch vụ và SHA-256 khớp.", "threshold": "100%"},
+    {"id": "TH3b", "q": "TQ3", "criterion": "Số mắt xích truy vết L1–L4 xuất hiện trong nội dung render của từng dashboard: kỳ vọng A < B < C và C = 4/4.", "threshold": "A < B < C, C = 4"},
+    {"id": "TH3c", "q": "TQ3", "criterion": "Kiểm tra rò rỉ giữa điều kiện: A không hiển thị KPI/trạng thái/khuyến nghị; B không hiển thị khuyến nghị; số KPI hiển thị trên B/C bằng giá trị pipeline.", "threshold": "Không rò rỉ, 100% khớp"},
+    {"id": "TH4", "q": "TQ4", "criterion": "Tỷ lệ lỗi tiêm được phát hiện (F1–F8).", "threshold": "8/8 ở mọi run"},
+    {"id": "TH5", "q": "TQ5", "criterion": "Thời gian dựng Decision Brief (median theo run) và bộ nhớ đỉnh Python.", "threshold": "median < 1 s, đỉnh < 50 MiB"}
+  ],
+  "dashboard_links": {
+    "L1": "Phương án → Rủi ro",
+    "L2": "Rủi ro → KPI (giá trị + ngưỡng + trạng thái)",
+    "L3": "KPI → các finding góp vào",
+    "L4": "Finding → file gốc (SHA-256 + dòng XML)"
+  },
+  "faults": {
+    "F1": "Sửa 1 byte trong bản sao file XML (giả lập bằng chứng bị chỉnh)",
+    "F2": "Xóa file XML trong bản sao thư mục bằng chứng",
+    "F3": "XML hỏng (thiếu thẻ đóng)",
+    "F4": "Policy sai (toán tử ngưỡng không hợp lệ)",
+    "F5": "Dữ liệu dạng SQL còn lưu kết quả policy 1.0 (mô phỏng DB thật chưa đồng bộ)",
+    "F6": "Finding bị nhân đôi",
+    "F7": "Sửa file cấu hình thực nghiệm sau khi khóa đáp án",
+    "F8": "Câu lệnh ghi đi qua tầng truy vấn dashboard"
+  },
+  "not_measured": ["Decision Time của người", "KPI Comprehension của người", "Traceability do người thực hiện"]
+}
